@@ -1,0 +1,12 @@
+module main
+
+// module-level constants
+
+const width: f64 = 80.0
+≝ height = 24
+pub const names: [str] = ["ada" "alan"]
+
+fn main() {
+    print(width * height)
+    print(names[0])
+}
