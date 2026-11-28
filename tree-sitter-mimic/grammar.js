@@ -60,6 +60,7 @@ module.exports = grammar({
     _item: ($) => choice(
       $.module_declaration,
       $.function_declaration,
+      $.const_declaration,
       $.type_declaration,
       $.use_declaration,
       $.extern_block,
@@ -94,6 +95,16 @@ module.exports = grammar({
       repeat($.contract),
       field('body', $.block),
     ),
+
+    // `const width: f64 = 80.0` (`≝`): a module-level constant
+    const_declaration: ($) => prec.right(seq(
+      optional($.visibility),
+      choice('const', '≝'),
+      field('name', $.identifier),
+      optional(seq(':', field('type', $._type))),
+      choice('=', '←'),
+      field('value', $.expression),
+    )),
 
     // `requires n >= 0`, `ensures result > 0`
     contract: ($) => seq(choice('requires', 'ensures'), field('condition', alias($._condition, $.expression))),
