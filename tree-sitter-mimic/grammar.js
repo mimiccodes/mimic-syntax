@@ -151,10 +151,13 @@ module.exports = grammar({
       choice('extern', '⌁'),
       $.string,
       repeat(choice($.effect, seq(choice('include', '⎘'), $.string), seq(choice('as', '≔'), alias($.identifier, $.namespace)))),
-      optional(seq('{', repeat(choice($.extern_function, seq(choice('include', '⎘'), $.string), ',', ';')), '}')),
+      optional(seq('{', repeat(choice($.extern_function, $.c_struct, seq(choice('include', '⎘'), $.string), ',', ';')), '}')),
     )),
 
     effect: (_) => choice('pure', 'concurrent', 'ordered', 'sync'),
+
+    // `struct pollfd { fd: i32, events: i16 }` in a hand-written extern block
+    c_struct: ($) => seq('struct', field('name', $.identifier), '{', commaSep($.field_declaration), '}'),
 
     extern_function: ($) => seq(
       optional($.visibility),
@@ -164,7 +167,8 @@ module.exports = grammar({
       '(',
       commaSep(choice($.parameter, '...')),
       ')',
-      optional(seq(choice('->', '→'), $._type)),
+      // (a C struct of the block may be named in lower case: `-> divres`)
+      optional(seq(choice('->', '→'), choice($._type, alias($.identifier, $.type_identifier)))),
     ),
 
     // project files (mim.mim, build.mim, mod.mim): `project { … }`,
@@ -192,7 +196,7 @@ module.exports = grammar({
 
     builtin_type: (_) => choice(...BUILTIN_TYPES),
 
-    generic_type: ($) => seq(choice($.type_identifier, $.builtin_type, $.scoped_type), '[', commaSep($._type), ']'),
+    generic_type: ($) => seq(choice($.type_identifier, $.builtin_type, $.scoped_type), '[', commaSep(choice($._type, alias($.identifier, $.type_identifier))), ']'),
 
     scoped_type: ($) => seq($.namespace, repeat(seq('::', $.namespace)), '::', $.type_identifier),
 

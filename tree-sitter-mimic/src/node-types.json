@@ -102,6 +102,32 @@
     "fields": {}
   },
   {
+    "type": "c_struct",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "field_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "call",
     "named": true,
     "fields": {
@@ -382,6 +408,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "c_struct",
+          "named": true
+        },
         {
           "type": "effect",
           "named": true
@@ -2028,6 +2058,10 @@
   {
     "type": "string_content",
     "named": true
+  },
+  {
+    "type": "struct",
+    "named": false
   },
   {
     "type": "sum",
