@@ -292,3 +292,69 @@ fn f(x: i64) -> str { "a \{ b } c {x}" }
           (string_content)
           (interpolation
             (identifier)))))))
+
+================================================================================
+`test` as a name: a keyword only before a test's name
+================================================================================
+
+fn count(test: fn(i64) -> bool, x: i64) -> i64 {
+    g(test, if test(x) { 1 } else { 0 })
+}
+
+test "count" {
+    expect(count(t => t > 0, 1) == 1)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (function_type
+          (builtin_type)
+          (builtin_type)))
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (block
+      (expression
+        (call
+          (identifier)
+          (expression
+            (identifier))
+          (expression
+            (control)
+            (call
+              (identifier)
+              (expression
+                (identifier)))
+            (block
+              (expression
+                (number)))
+            (control)
+            (block
+              (expression
+                (number))))))))
+  (test_block
+    (string
+      (string_content))
+    (block
+      (expression
+        (call
+          (identifier)
+          (expression
+            (call
+              (identifier)
+              (expression
+                (identifier)
+                (identifier)
+                (operator)
+                (number))
+              (expression
+                (number)))
+            (operator)
+            (number)))))))

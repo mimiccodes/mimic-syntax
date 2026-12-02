@@ -180,7 +180,19 @@ module.exports = grammar({
     )),
 
     // `test "…" for x: i64, xs: [i64] { … }`: a property test
-    test_block: ($) => seq(choice('test', '⊢'), $.string, optional(seq(choice('for', '∀'), commaSep($.parameter))), $.block),
+    test_block: ($) => seq(
+      choice(seq(alias($._test_open, 'test'), alias($._test_name, $.string)), seq('⊢', $.string)),
+      optional(seq(choice('for', '∀'), commaSep($.parameter))),
+      $.block,
+    ),
+
+    // `test "`, the word and the name's opening quote, as one token: `test`
+    // is a keyword only before a test's name, as the compiler reads it, so a
+    // parameter or a function called `test` (`if test(x) …`) is a name
+    _test_open: (_) => token(prec(2, seq('test', /[ \t]+/, '"'))),
+
+    // the rest of the name, after its opening quote
+    _test_name: ($) => seq(repeat(choice($.string_content, $.escape_sequence, $.interpolation)), token.immediate('"')),
 
     // ---- types -------------------------------------------------------------
 
