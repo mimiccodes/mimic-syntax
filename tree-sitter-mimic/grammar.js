@@ -17,13 +17,13 @@ const PRIM_WORDS = [
   // the array core (0.4.5); `in` is also `for`'s, in `control`
   'grade_up', 'grade_down', 'where', 'occurs', 'index_of', 'select_at', 'group', 'at_rank',
   'outer_product', 'inner_product', 'sliding', 'stencil', 'shift_right', 'shift_left',
-  'rotate', 'encode_base', 'decode_base', 'matdiv', 'sqrt',
+  'rotate', 'encode_base', 'decode_base', 'matdiv', 'sqrt', 'deep_equal',
 ];
 
 const PRIM_GLYPHS = [
   '+/', '×/', '*/', '⌈/', '⌊/', '⍳', '⍴', '⌽', '≢', '⎕', '↑', '↓', '⌿', '¨', '‥',
   '⌈', '⌊', '∣', '∕', '⍀', '⍣', '⍥', '⥊', '⍉', '⊠',
-  '∘.', '⍋', '⍒', '⍸', '∊', '⍷', '⊐', '⊇', '⌸', '⍤', '∙', '↕', '⌺', '»', '«', '⊖', '⊤', '⊥', '⌹', '√',
+  '∘.', '⍋', '⍒', '⍸', '∊', '⍷', '⊐', '⊇', '⌸', '⍤', '∙', '↕', '⌺', '»', '«', '⊖', '⊤', '⊥', '⌹', '√', '≡',
 ];
 
 const OPERATORS = [
