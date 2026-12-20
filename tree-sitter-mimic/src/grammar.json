@@ -2802,6 +2802,86 @@
         },
         {
           "type": "STRING",
+          "value": "∘."
+        },
+        {
+          "type": "STRING",
+          "value": "⍋"
+        },
+        {
+          "type": "STRING",
+          "value": "⍒"
+        },
+        {
+          "type": "STRING",
+          "value": "⍸"
+        },
+        {
+          "type": "STRING",
+          "value": "∊"
+        },
+        {
+          "type": "STRING",
+          "value": "⍷"
+        },
+        {
+          "type": "STRING",
+          "value": "⊐"
+        },
+        {
+          "type": "STRING",
+          "value": "⊇"
+        },
+        {
+          "type": "STRING",
+          "value": "⌸"
+        },
+        {
+          "type": "STRING",
+          "value": "⍤"
+        },
+        {
+          "type": "STRING",
+          "value": "∙"
+        },
+        {
+          "type": "STRING",
+          "value": "↕"
+        },
+        {
+          "type": "STRING",
+          "value": "⌺"
+        },
+        {
+          "type": "STRING",
+          "value": "»"
+        },
+        {
+          "type": "STRING",
+          "value": "«"
+        },
+        {
+          "type": "STRING",
+          "value": "⊖"
+        },
+        {
+          "type": "STRING",
+          "value": "⊤"
+        },
+        {
+          "type": "STRING",
+          "value": "⊥"
+        },
+        {
+          "type": "STRING",
+          "value": "⌹"
+        },
+        {
+          "type": "STRING",
+          "value": "√"
+        },
+        {
+          "type": "STRING",
           "value": "iota"
         },
         {
@@ -2895,6 +2975,82 @@
         {
           "type": "STRING",
           "value": "matmul"
+        },
+        {
+          "type": "STRING",
+          "value": "grade_up"
+        },
+        {
+          "type": "STRING",
+          "value": "grade_down"
+        },
+        {
+          "type": "STRING",
+          "value": "where"
+        },
+        {
+          "type": "STRING",
+          "value": "occurs"
+        },
+        {
+          "type": "STRING",
+          "value": "index_of"
+        },
+        {
+          "type": "STRING",
+          "value": "select_at"
+        },
+        {
+          "type": "STRING",
+          "value": "group"
+        },
+        {
+          "type": "STRING",
+          "value": "at_rank"
+        },
+        {
+          "type": "STRING",
+          "value": "outer_product"
+        },
+        {
+          "type": "STRING",
+          "value": "inner_product"
+        },
+        {
+          "type": "STRING",
+          "value": "sliding"
+        },
+        {
+          "type": "STRING",
+          "value": "stencil"
+        },
+        {
+          "type": "STRING",
+          "value": "shift_right"
+        },
+        {
+          "type": "STRING",
+          "value": "shift_left"
+        },
+        {
+          "type": "STRING",
+          "value": "rotate"
+        },
+        {
+          "type": "STRING",
+          "value": "encode_base"
+        },
+        {
+          "type": "STRING",
+          "value": "decode_base"
+        },
+        {
+          "type": "STRING",
+          "value": "matdiv"
+        },
+        {
+          "type": "STRING",
+          "value": "sqrt"
         }
       ]
     },
@@ -3050,7 +3206,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[A-Za-z0-9^#.&|!_<>=\\/%?:]"
+            "value": "[A-Za-z0-9^#.&|!_<>=\\/%?:+\\-@*\\[\\]]"
           }
         ]
       }
