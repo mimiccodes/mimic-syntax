@@ -14,11 +14,16 @@ const PRIM_WORDS = [
   'iota', 'shape', 'reverse', 'sum', 'product', 'maximum', 'minimum', 'len', 'print',
   'take', 'drop', 'keep', 'each', 'range', 'max', 'min', 'abs', 'gather', 'trail',
   'evolve', 'settle', 'reshape', 'transpose', 'matmul',
+  // the array core (0.4.5); `in` is also `for`'s, in `control`
+  'grade_up', 'grade_down', 'where', 'occurs', 'index_of', 'select_at', 'group', 'at_rank',
+  'outer_product', 'inner_product', 'sliding', 'stencil', 'shift_right', 'shift_left',
+  'rotate', 'encode_base', 'decode_base', 'matdiv', 'sqrt',
 ];
 
 const PRIM_GLYPHS = [
   '+/', '×/', '*/', '⌈/', '⌊/', '⍳', '⍴', '⌽', '≢', '⎕', '↑', '↓', '⌿', '¨', '‥',
   '⌈', '⌊', '∣', '∕', '⍀', '⍣', '⍥', '⥊', '⍉', '⊠',
+  '∘.', '⍋', '⍒', '⍸', '∊', '⍷', '⊐', '⊇', '⌸', '⍤', '∙', '↕', '⌺', '»', '«', '⊖', '⊤', '⊥', '⌹', '√',
 ];
 
 const OPERATORS = [
@@ -279,7 +284,7 @@ module.exports = grammar({
 
     operator: (_) => choice(...OPERATORS),
 
-    digraph: (_) => token(seq('\\', /[A-Za-z0-9^#.&|!_<>=\/%?:]/)),
+    digraph: (_) => token(seq('\\', /[A-Za-z0-9^#.&|!_<>=\/%?:+\-@*\[\]]/)),
 
     path: ($) => prec(2, seq($.namespace, repeat1(seq('::', choice($.namespace, $.type_identifier))))),
 

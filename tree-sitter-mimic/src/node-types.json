@@ -1779,6 +1779,10 @@
     "named": false
   },
   {
+    "type": "at_rank",
+    "named": false
+  },
+  {
     "type": "bool",
     "named": false
   },
@@ -1820,6 +1824,10 @@
     "named": false
   },
   {
+    "type": "decode_base",
+    "named": false
+  },
+  {
     "type": "digraph",
     "named": true
   },
@@ -1846,6 +1854,10 @@
   {
     "type": "empty_list",
     "named": true
+  },
+  {
+    "type": "encode_base",
+    "named": false
   },
   {
     "type": "ensures",
@@ -1896,6 +1908,18 @@
     "named": false
   },
   {
+    "type": "grade_down",
+    "named": false
+  },
+  {
+    "type": "grade_up",
+    "named": false
+  },
+  {
+    "type": "group",
+    "named": false
+  },
+  {
     "type": "i16",
     "named": false
   },
@@ -1928,6 +1952,14 @@
     "named": false
   },
   {
+    "type": "index_of",
+    "named": false
+  },
+  {
+    "type": "inner_product",
+    "named": false
+  },
+  {
     "type": "iota",
     "named": false
   },
@@ -1949,6 +1981,10 @@
   },
   {
     "type": "match",
+    "named": false
+  },
+  {
+    "type": "matdiv",
     "named": false
   },
   {
@@ -1992,11 +2028,19 @@
     "named": true
   },
   {
+    "type": "occurs",
+    "named": false
+  },
+  {
     "type": "or",
     "named": false
   },
   {
     "type": "ordered",
+    "named": false
+  },
+  {
+    "type": "outer_product",
     "named": false
   },
   {
@@ -2044,11 +2088,39 @@
     "named": false
   },
   {
+    "type": "rotate",
+    "named": false
+  },
+  {
+    "type": "select_at",
+    "named": false
+  },
+  {
     "type": "settle",
     "named": false
   },
   {
     "type": "shape",
+    "named": false
+  },
+  {
+    "type": "shift_left",
+    "named": false
+  },
+  {
+    "type": "shift_right",
+    "named": false
+  },
+  {
+    "type": "sliding",
+    "named": false
+  },
+  {
+    "type": "sqrt",
+    "named": false
+  },
+  {
+    "type": "stencil",
     "named": false
   },
   {
@@ -2132,6 +2204,10 @@
     "named": false
   },
   {
+    "type": "where",
+    "named": false
+  },
+  {
     "type": "while",
     "named": false
   },
@@ -2168,7 +2244,15 @@
     "named": false
   },
   {
+    "type": "«",
+    "named": false
+  },
+  {
     "type": "¬",
+    "named": false
+  },
+  {
+    "type": "»",
     "named": false
   },
   {
@@ -2208,6 +2292,10 @@
     "named": false
   },
   {
+    "type": "↕",
+    "named": false
+  },
+  {
     "type": "↩",
     "named": false
   },
@@ -2236,7 +2324,23 @@
     "named": false
   },
   {
+    "type": "∊",
+    "named": false
+  },
+  {
     "type": "∕",
+    "named": false
+  },
+  {
+    "type": "∘.",
+    "named": false
+  },
+  {
+    "type": "∙",
+    "named": false
+  },
+  {
+    "type": "√",
     "named": false
   },
   {
@@ -2276,7 +2380,19 @@
     "named": false
   },
   {
+    "type": "⊇",
+    "named": false
+  },
+  {
+    "type": "⊐",
+    "named": false
+  },
+  {
     "type": "⊕",
+    "named": false
+  },
+  {
+    "type": "⊖",
     "named": false
   },
   {
@@ -2289,6 +2405,14 @@
   },
   {
     "type": "⊢",
+    "named": false
+  },
+  {
+    "type": "⊤",
+    "named": false
+  },
+  {
+    "type": "⊥",
     "named": false
   },
   {
@@ -2324,6 +2448,18 @@
     "named": false
   },
   {
+    "type": "⌸",
+    "named": false
+  },
+  {
+    "type": "⌹",
+    "named": false
+  },
+  {
+    "type": "⌺",
+    "named": false
+  },
+  {
     "type": "⌽",
     "named": false
   },
@@ -2340,7 +2476,19 @@
     "named": false
   },
   {
+    "type": "⍋",
+    "named": false
+  },
+  {
+    "type": "⍒",
+    "named": false
+  },
+  {
     "type": "⍣",
+    "named": false
+  },
+  {
+    "type": "⍤",
     "named": false
   },
   {
@@ -2357,6 +2505,14 @@
   },
   {
     "type": "⍴",
+    "named": false
+  },
+  {
+    "type": "⍷",
+    "named": false
+  },
+  {
+    "type": "⍸",
     "named": false
   },
   {
