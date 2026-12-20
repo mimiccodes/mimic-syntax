@@ -137,7 +137,8 @@ module.exports = grammar({
       field('name', choice($.type_identifier, alias($.identifier, $.type_identifier))),
       optional($.type_parameters),
       '=',
-      choice($.record_type, $.union_type),
+      // `type V = (i64, i64)`: a name for a tuple type
+      choice($.record_type, $.union_type, $.tuple_type),
     ),
 
     record_type: ($) => seq('{', commaSep($.field_declaration), '}'),

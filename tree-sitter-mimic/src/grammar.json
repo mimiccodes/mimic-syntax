@@ -767,6 +767,10 @@
             {
               "type": "SYMBOL",
               "name": "union_type"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "tuple_type"
             }
           ]
         }
