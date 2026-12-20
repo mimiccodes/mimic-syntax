@@ -405,7 +405,7 @@
     },
     "builtin": {
       "name": "support.function.primitive.mimic",
-      "match": "\\b(iota|shape|reverse|sum|product|maximum|minimum|len|print|take|drop|keep|each|range|max|min|abs|gather|trail|evolve|settle|reshape|transpose|matmul|grade_up|grade_down|where|occurs|index_of|select_at|group|at_rank|outer_product|inner_product|sliding|stencil|shift_right|shift_left|rotate|encode_base|decode_base|matdiv|sqrt)\\b"
+      "match": "\\b(iota|shape|reverse|sum|product|maximum|minimum|len|print|take|drop|keep|each|range|max|min|abs|gather|trail|evolve|settle|reshape|transpose|matmul|grade_up|grade_down|where|occurs|index_of|select_at|group|at_rank|outer_product|inner_product|sliding|stencil|shift_right|shift_left|rotate|encode_base|decode_base|matdiv|sqrt|deep_equal)\\b"
     },
     "call": {
       "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\(|\\[[A-Z])",
@@ -419,7 +419,7 @@
       "patterns": [
         {
           "name": "keyword.operator.primitive.mimic",
-          "match": "\\+/|×/|\\*/|⌈/|⌊/|⍳|⍴|⌽|≢|⎕|↑|↓|⌿|¨|‥|⌈|⌊|∣|∕|⍀|⍣|⍥|⥊|⍉|⊠|∘\\.|⍋|⍒|⍸|∊|⍷|⊐|⊇|⌸|⍤|∙|↕|⌺|»|«|⊖|⊤|⊥|⌹|√"
+          "match": "\\+/|×/|\\*/|⌈/|⌊/|⍳|⍴|⌽|≢|⎕|↑|↓|⌿|¨|‥|⌈|⌊|∣|∕|⍀|⍣|⍥|⥊|⍉|⊠|∘\\.|⍋|⍒|⍸|∊|⍷|⊐|⊇|⌸|⍤|∙|↕|⌺|»|«|⊖|⊤|⊥|⌹|√|≡"
         },
         {
           "name": "keyword.operator.pipeline.mimic",

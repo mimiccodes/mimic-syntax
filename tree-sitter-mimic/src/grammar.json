@@ -2882,6 +2882,10 @@
         },
         {
           "type": "STRING",
+          "value": "≡"
+        },
+        {
+          "type": "STRING",
           "value": "iota"
         },
         {
@@ -3051,6 +3055,10 @@
         {
           "type": "STRING",
           "value": "sqrt"
+        },
+        {
+          "type": "STRING",
+          "value": "deep_equal"
         }
       ]
     },

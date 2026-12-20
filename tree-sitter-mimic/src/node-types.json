@@ -1828,6 +1828,10 @@
     "named": false
   },
   {
+    "type": "deep_equal",
+    "named": false
+  },
+  {
     "type": "digraph",
     "named": true
   },
@@ -2365,6 +2369,10 @@
   },
   {
     "type": "≠",
+    "named": false
+  },
+  {
+    "type": "≡",
     "named": false
   },
   {
