@@ -1796,6 +1796,14 @@
         },
         {
           "type": "STRING",
+          "value": "c64"
+        },
+        {
+          "type": "STRING",
+          "value": "c128"
+        },
+        {
+          "type": "STRING",
           "value": "bool"
         },
         {
@@ -2890,6 +2898,14 @@
         },
         {
           "type": "STRING",
+          "value": "⊗"
+        },
+        {
+          "type": "STRING",
+          "value": "†"
+        },
+        {
+          "type": "STRING",
           "value": "iota"
         },
         {
@@ -3063,6 +3079,14 @@
         {
           "type": "STRING",
           "value": "deep_equal"
+        },
+        {
+          "type": "STRING",
+          "value": "kron"
+        },
+        {
+          "type": "STRING",
+          "value": "adjoint"
         }
       ]
     },
@@ -3218,7 +3242,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "[A-Za-z0-9^#.&|!_<>=\\/%?:+\\-@*\\[\\]]"
+            "value": "[A-Za-z0-9^#.&|!_<>=\\/%?:+\\-@*\\[\\]']"
           }
         ]
       }
@@ -3894,6 +3918,10 @@
           {
             "type": "CHOICE",
             "members": [
+              {
+                "type": "PATTERN",
+                "value": "\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?j¯?\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?"
+              },
               {
                 "type": "PATTERN",
                 "value": "0x[0-9A-Fa-f_]+"

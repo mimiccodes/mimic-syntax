@@ -18,12 +18,14 @@ const PRIM_WORDS = [
   'grade_up', 'grade_down', 'where', 'occurs', 'index_of', 'select_at', 'group', 'at_rank',
   'outer_product', 'inner_product', 'sliding', 'stencil', 'shift_right', 'shift_left',
   'rotate', 'encode_base', 'decode_base', 'matdiv', 'sqrt', 'deep_equal',
+  // numbers (0.4.6)
+  'kron', 'adjoint',
 ];
 
 const PRIM_GLYPHS = [
   '+/', '×/', '*/', '⌈/', '⌊/', '⍳', '⍴', '⌽', '≢', '⎕', '↑', '↓', '⌿', '¨', '‥',
   '⌈', '⌊', '∣', '∕', '⍀', '⍣', '⍥', '⥊', '⍉', '⊠',
-  '∘.', '⍋', '⍒', '⍸', '∊', '⍷', '⊐', '⊇', '⌸', '⍤', '∙', '↕', '⌺', '»', '«', '⊖', '⊤', '⊥', '⌹', '√', '≡',
+  '∘.', '⍋', '⍒', '⍸', '∊', '⍷', '⊐', '⊇', '⌸', '⍤', '∙', '↕', '⌺', '»', '«', '⊖', '⊤', '⊥', '⌹', '√', '≡', '⊗', '†',
 ];
 
 const OPERATORS = [
@@ -33,7 +35,7 @@ const OPERATORS = [
 ];
 
 const BUILTIN_TYPES = [
-  'i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64', 'isize', 'usize', 'f32', 'f64',
+  'i8', 'i16', 'i32', 'i64', 'u8', 'u16', 'u32', 'u64', 'isize', 'usize', 'f32', 'f64', 'c64', 'c128',
   'bool', 'char', 'str', 'any', 'c_char', 'cstr', 'cptr', 'fnref', 'ptr',
 ];
 
@@ -285,7 +287,7 @@ module.exports = grammar({
 
     operator: (_) => choice(...OPERATORS),
 
-    digraph: (_) => token(seq('\\', /[A-Za-z0-9^#.&|!_<>=\/%?:+\-@*\[\]]/)),
+    digraph: (_) => token(seq('\\', /[A-Za-z0-9^#.&|!_<>=\/%?:+\-@*\[\]']/)),
 
     path: ($) => prec(2, seq($.namespace, repeat1(seq('::', choice($.namespace, $.type_identifier))))),
 
@@ -329,6 +331,8 @@ module.exports = grammar({
     number: (_) => token(seq(
       optional('¯'),
       choice(
+        // a complex number: `3j4`, `¯2j0.5`, `0j¯1`
+        /\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?j¯?\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?/,
         /0x[0-9A-Fa-f_]+/,
         /0b[01_]+/,
         /0o[0-7_]+/,

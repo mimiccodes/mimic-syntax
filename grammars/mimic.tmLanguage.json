@@ -288,6 +288,10 @@
     "number": {
       "patterns": [
         {
+          "name": "constant.numeric.complex.mimic",
+          "match": "¯?\\b\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][-+]?\\d+)?j¯?\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][-+]?\\d+)?\\b"
+        },
+        {
           "name": "constant.numeric.duration.mimic",
           "match": "¯?\\b\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:ns|us|ms|s|min|h)\\b"
         },
@@ -395,7 +399,7 @@
       "patterns": [
         {
           "name": "support.type.primitive.mimic",
-          "match": "\\b(i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|f32|f64|bool|char|str|any|c_char|cstr|cptr|fnref|ptr)\\b"
+          "match": "\\b(i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|f32|f64|c64|c128|bool|char|str|any|c_char|cstr|cptr|fnref|ptr)\\b"
         },
         {
           "name": "entity.name.type.mimic",
@@ -405,7 +409,7 @@
     },
     "builtin": {
       "name": "support.function.primitive.mimic",
-      "match": "\\b(iota|shape|reverse|sum|product|maximum|minimum|len|print|take|drop|keep|each|range|max|min|abs|gather|trail|evolve|settle|reshape|transpose|matmul|grade_up|grade_down|where|occurs|index_of|select_at|group|at_rank|outer_product|inner_product|sliding|stencil|shift_right|shift_left|rotate|encode_base|decode_base|matdiv|sqrt|deep_equal)\\b"
+      "match": "\\b(iota|shape|reverse|sum|product|maximum|minimum|len|print|take|drop|keep|each|range|max|min|abs|gather|trail|evolve|settle|reshape|transpose|matmul|grade_up|grade_down|where|occurs|index_of|select_at|group|at_rank|outer_product|inner_product|sliding|stencil|shift_right|shift_left|rotate|encode_base|decode_base|matdiv|sqrt|deep_equal|kron|adjoint)\\b"
     },
     "call": {
       "match": "\\b([a-z_][A-Za-z0-9_]*)\\s*(?=\\(|\\[[A-Z])",
@@ -419,7 +423,7 @@
       "patterns": [
         {
           "name": "keyword.operator.primitive.mimic",
-          "match": "\\+/|×/|\\*/|⌈/|⌊/|⍳|⍴|⌽|≢|⎕|↑|↓|⌿|¨|‥|⌈|⌊|∣|∕|⍀|⍣|⍥|⥊|⍉|⊠|∘\\.|⍋|⍒|⍸|∊|⍷|⊐|⊇|⌸|⍤|∙|↕|⌺|»|«|⊖|⊤|⊥|⌹|√|≡"
+          "match": "\\+/|×/|\\*/|⌈/|⌊/|⍳|⍴|⌽|≢|⎕|↑|↓|⌿|¨|‥|⌈|⌊|∣|∕|⍀|⍣|⍥|⥊|⍉|⊠|∘\\.|⍋|⍒|⍸|∊|⍷|⊐|⊇|⌸|⍤|∙|↕|⌺|»|«|⊖|⊤|⊥|⌹|√|≡|⊗|†"
         },
         {
           "name": "keyword.operator.pipeline.mimic",
@@ -445,7 +449,7 @@
     },
     "digraph": {
       "name": "keyword.operator.digraph.mimic",
-      "match": "\\\\[A-Za-z0-9^#.&|!_<>=/%?:+\\-@*\\[\\]]"
+      "match": "\\\\[A-Za-z0-9^#.&|!_<>=/%?:+\\-@*\\[\\]']"
     },
     "operator": {
       "patterns": [
