@@ -1767,6 +1767,10 @@
     "named": false
   },
   {
+    "type": "adjoint",
+    "named": false
+  },
+  {
     "type": "and",
     "named": false
   },
@@ -1792,6 +1796,14 @@
   },
   {
     "type": "break",
+    "named": false
+  },
+  {
+    "type": "c128",
+    "named": false
+  },
+  {
+    "type": "c64",
     "named": false
   },
   {
@@ -1977,6 +1989,10 @@
   },
   {
     "type": "keep",
+    "named": false
+  },
+  {
+    "type": "kron",
     "named": false
   },
   {
@@ -2280,6 +2296,10 @@
     "named": false
   },
   {
+    "type": "†",
+    "named": false
+  },
+  {
     "type": "‥",
     "named": false
   },
@@ -2405,6 +2425,10 @@
   },
   {
     "type": "⊖",
+    "named": false
+  },
+  {
+    "type": "⊗",
     "named": false
   },
   {
