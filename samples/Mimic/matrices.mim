@@ -4,12 +4,12 @@ module main
 
 fn trace(m: [f64 × _ × _]) -> f64 { ⍳ (≢ m) ¨ (i => m[i, i]) ▷ +/ }
 
-fn rotate(m: [i64 × 2 × 2]) -> [i64 * 2 * 2] { ⌽ ⍉ m }
+fn turn(m: [i64 × 2 × 2]) -> [i64 * 2 * 2] { ⌽ ⍉ m }
 
 fn main() {
     let a: [f64 × _ × _] = [4.0 1.0 2.0 3.0] ⥊ [2 2]
     let c: [bool × 2 × _ × 4] = ⍳ 24 ⥊ [2 3 4] > 5
     print(trace(a))
-    print(rotate([1 2 3 4] ⥊ [2 2]))
+    print(turn([1 2 3 4] ⥊ [2 2]))
     print(⍴ c)
 }
