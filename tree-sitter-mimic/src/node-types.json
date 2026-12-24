@@ -19,9 +19,13 @@
     "named": true,
     "fields": {
       "length": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
+          {
+            "type": "_",
+            "named": false
+          },
           {
             "type": "number",
             "named": true
@@ -1760,6 +1764,10 @@
   },
   {
     "type": "^",
+    "named": false
+  },
+  {
+    "type": "_",
     "named": false
   },
   {

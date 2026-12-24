@@ -2007,30 +2007,42 @@
                   ]
                 },
                 {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "×"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "*"
+                  "type": "REPEAT1",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "×"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "*"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "FIELD",
+                        "name": "length",
+                        "content": {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "number"
+                            },
+                            {
+                              "type": "STRING",
+                              "value": "_"
+                            }
+                          ]
                         }
-                      ]
-                    },
-                    {
-                      "type": "FIELD",
-                      "name": "length",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "number"
                       }
-                    }
-                  ]
+                    ]
+                  }
                 }
               ]
             },
