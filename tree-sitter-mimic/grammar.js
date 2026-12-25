@@ -220,8 +220,9 @@ module.exports = grammar({
 
     scoped_type: ($) => seq($.namespace, repeat(seq('::', $.namespace)), '::', $.type_identifier),
 
-    // `[i64]`, `[str: i64]` (a map), `[f64 × 3]` (a sized list)
-    array_type: ($) => seq('[', $._type, optional(choice(seq(':', $._type), seq(choice('×', '*'), field('length', $.number)))), ']'),
+    // `[i64]`, `[str: i64]` (a map), `[f64 × 3]` (a sized list), `[f64 × _ × _]`
+    // (an array of rank 2 or more: each dimension a number or `_`, not known)
+    array_type: ($) => seq('[', $._type, optional(choice(seq(':', $._type), repeat1(seq(choice('×', '*'), field('length', choice($.number, '_')))))), ']'),
 
     tuple_type: ($) => seq('(', commaSep($._type), ')'),
 
