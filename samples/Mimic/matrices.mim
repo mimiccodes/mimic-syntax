@@ -1,10 +1,15 @@
 module main
 
-// arrays of rank 2 or more in types: each dimension a number or `_`
+// arrays of rank 2 or more in types: each dimension a number, `_` or a
+// name (in a function's types: the same name for sizes that agree)
 
 fn trace(m: [f64 × _ × _]) -> f64 { ⍳ (≢ m) ¨ (i => m[i, i]) ▷ +/ }
 
 fn turn(m: [i64 × 2 × 2]) -> [i64 * 2 * 2] { ⌽ ⍉ m }
+
+fn mul(a: [f64 × n × k], b: [f64 × k × m]) -> [f64 × n × m] { a ⊠ b }
+
+fn dot(a: [f64 × n], b: [f64 × n]) -> f64 { +/ (a × b) }
 
 fn main() {
     let a: [f64 × _ × _] = [4.0 1.0 2.0 3.0] ⥊ [2 2]
