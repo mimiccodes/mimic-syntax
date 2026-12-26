@@ -1,0 +1,19 @@
+module main
+
+// swizzles, color literals and angles (0.4.7)
+
+const accent: [u8 × 4] = #3366ff
+
+fn shade(c: [u8 × 4]) -> [u8 × 4] {
+    let mut d = c
+    d.rgb = c.rgb ¨ (v => v div 2)
+    d
+}
+
+fn main() {
+    let mut p: [f64 × 4] = [1 2 3 1]
+    p.xy = p.yx
+    let tint: [f32 × 4] = #ff880080
+    print((p.zyx, shade(accent), tint.a, #f80, #FFF8))
+    print(math::sin(30deg) + math::cos(1.5deg))
+}

@@ -295,6 +295,14 @@
           "match": "¯?\\b\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][-+]?\\d+)?j¯?\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][-+]?\\d+)?\\b"
         },
         {
+          "name": "constant.other.color.mimic",
+          "match": "#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})\\b"
+        },
+        {
+          "name": "constant.numeric.angle.mimic",
+          "match": "¯?\\b\\d[\\d_]*(?:\\.\\d[\\d_]*)?deg\\b"
+        },
+        {
           "name": "constant.numeric.duration.mimic",
           "match": "¯?\\b\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:ns|us|ms|s|min|h)\\b"
         },
