@@ -51,14 +51,15 @@ module.exports = grammar({
   conflicts: ($) => [
     [$._condition, $.record_literal],
     [$.record_literal, $._interpolated_term],
-    [$.record_literal, $._term],
+    [$.record_literal, $._value],
     [$.scoped_type, $.path],
     [$.tuple_type, $.parenthesized],
-    [$.generic_type, $._term],
-    [$.lambda, $._term],
+    [$.generic_type, $._value],
+    [$.lambda, $._value],
     [$.lambda, $._interpolated_term],
     [$.lambda, $.parenthesized],
-    [$._term, $._type],
+    [$._value, $._type],
+    [$._binary_open, $.operator],
   ],
 
   rules: {
@@ -238,7 +239,7 @@ module.exports = grammar({
     let_statement: ($) => prec.right(seq(
       'let',
       optional(choice('mut', '⇄')),
-      field('pattern', choice($.identifier, seq('(', commaSep($.identifier), ')'))),
+      field('pattern', choice($.identifier, seq('(', commaSep($.identifier), ')'), $.binary_pattern)),
       optional(seq(':', field('type', $._type))),
       '=',
       field('value', $.expression),
@@ -248,9 +249,25 @@ module.exports = grammar({
 
     // ---- expressions: a run of terms ---------------------------------------
 
-    expression: ($) => prec.right(repeat1($._term)),
+    // a run of terms. `<<` opens a binary only where an expression starts or
+    // after something that is not a value (an operator, a keyword, `=>`); after
+    // a value (a name, a literal, `)`, `]`, `}`) it stays the shift operator.
+    expression: ($) => prec.right(choice(
+      seq(choice($.binary, $._value), optional($._after_value)),
+      seq($._nonvalue, optional($._after_nonvalue)),
+    )),
 
-    _term: ($) => choice(
+    _after_value: ($) => prec.right(choice(
+      seq($._value, optional($._after_value)),
+      seq($._nonvalue, optional($._after_nonvalue)),
+    )),
+
+    _after_nonvalue: ($) => prec.right(choice(
+      seq(choice($.binary, $._value), optional($._after_value)),
+      seq($._nonvalue, optional($._after_nonvalue)),
+    )),
+
+    _value: ($) => choice(
       $.number,
       $.duration,
       $.string,
@@ -268,6 +285,9 @@ module.exports = grammar({
       $.parenthesized,
       $.array,
       $.block,
+    ),
+
+    _nonvalue: ($) => choice(
       $.primitive,
       $.operator,
       $.keyword_operator,
@@ -279,6 +299,35 @@ module.exports = grammar({
       '→',
       '->',
     ),
+
+    // `⟪len: u16, "IHDR", body: bytes⟫`, `<<…>>`, `\(…\)`: a binary, as a value
+    // or (in a match arm) a pattern
+    binary: ($) => prec.dynamic(1, seq($._binary_open, commaSep($.segment), $._binary_close)),
+
+    // `let ⟪a: i4, rest: bytes⟫ = data else { return }`
+    binary_pattern: ($) => seq($._binary_open, commaSep($.segment), $._binary_close),
+
+    _binary_open: (_) => choice('⟪', '\\(', '<<'),
+
+    _binary_close: (_) => choice('⟫', '\\)', '>>'),
+
+    // `value: spec` or `value` alone
+    segment: ($) => seq(
+      field('value', $._segment_value),
+      optional(seq(':', field('spec', $.segment_spec))),
+    ),
+
+    _segment_value: ($) => choice(
+      $.number, $.string, $.raw_string, $.boolean, $.character, $.identifier, $.path,
+      $.call, $.index, $.field_access, $.parenthesized, $.primitive,
+    ),
+
+    // a width in bits, `u16`, `i12`, `u32le`, `f64`, `bytes(n)`, `bytes`
+    segment_spec: ($) => choice($.number, $.bit_type, $.bytes_spec),
+
+    bit_type: (_) => token(/[ui][1-9][0-9]*(le)?|f(32|64)(le)?/),
+
+    bytes_spec: ($) => seq('bytes', optional(seq(token.immediate('('), $.expression, ')'))),
 
     control: (_) => choice('if', '⍰', 'else', '⋄', 'match', '⊨', 'with', '⊕', 'arms', '⋔', 'unsafe', '☡', 'while', '⟳', 'for', '∀', 'in', 'break', '↯', token(prec(2, seq('if', /\s+/, 'let')))),
 
@@ -311,11 +360,11 @@ module.exports = grammar({
 
     field_access: ($) => prec(3, seq(choice($.identifier, $.call, $.index, $.parenthesized, $.field_access, $.record_literal, $.block), token.immediate('.'), field('field', choice($.identifier, alias(token.immediate(/\d+/), $.number))))),
 
-    lambda: ($) => prec.right(seq(
+    lambda: ($) => prec.dynamic(-1, prec.right(seq(
       field('parameters', choice($.identifier, seq('(', commaSep($.identifier), ')'))),
       choice('=>', '⇒'),
       field('body', $.expression),
-    )),
+    ))),
 
     parenthesized: ($) => seq('(', commaSep($.expression), ')'),
 

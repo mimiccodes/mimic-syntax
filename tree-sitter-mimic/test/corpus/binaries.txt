@@ -1,0 +1,105 @@
+================================================================================
+A binary between glyphs
+================================================================================
+
+fn f() { let h = ⟪4: 4, ihl: 4, 0, total: 16, src: u32, body: bytes⟫ }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (expression
+          (binary
+            (segment (number) (segment_spec (number)))
+            (segment (identifier) (segment_spec (number)))
+            (segment (number))
+            (segment (identifier) (segment_spec (number)))
+            (segment (identifier) (segment_spec (bit_type)))
+            (segment (identifier) (segment_spec (bytes_spec)))))))))
+
+================================================================================
+A binary in a match arm, written in words
+================================================================================
+
+fn f() { match d { <<len: u16, "IHDR", rest: bytes>> => len } }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (expression
+        (control)
+        (identifier)
+        (block
+          (expression
+            (binary
+              (segment (primitive) (segment_spec (bit_type)))
+              (segment (string (string_content)))
+              (segment (identifier) (segment_spec (bytes_spec))))
+            (primitive)))))))
+
+================================================================================
+A binary pattern, and bytes(n)
+================================================================================
+
+fn f() {
+  let ⟪a: i4, c: u16le, f: f64le, rest: bytes⟫ = data else { return }
+  ⟪len: u32, data: bytes(len)⟫
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (binary_pattern
+          (segment (identifier) (segment_spec (bit_type)))
+          (segment (identifier) (segment_spec (bit_type)))
+          (segment (identifier) (segment_spec (bit_type)))
+          (segment (identifier) (segment_spec (bytes_spec))))
+        (expression
+          (identifier)
+          (control)
+          (block
+            (return_statement))))
+      (expression
+        (binary
+          (segment (primitive) (segment_spec (bit_type)))
+          (segment (identifier) (segment_spec (bytes_spec (expression (primitive))))))))))
+
+================================================================================
+Shifts after a value stay operators
+================================================================================
+
+fn f() { let x = a << 2 >> 1 + (<<) }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (let_statement
+        (identifier)
+        (expression
+          (identifier)
+          (operator)
+          (number)
+          (operator)
+          (number)
+          (operator)
+          (parenthesized
+            (expression
+              (operator))))))))
