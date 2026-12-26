@@ -63,5 +63,12 @@
 
 ["=>" "⇒" "->" "→"] @operator
 
+; binaries (0.4.7): `⟪ ⟫`, `\( \)` and `<< >>` as brackets; the spec's type names
+["⟪" "⟫" "\\(" "\\)"] @punctuation.bracket
+(binary ["<<" ">>"] @punctuation.bracket)
+(binary_pattern ["<<" ">>"] @punctuation.bracket)
+(bit_type) @type.builtin
+(bytes_spec "bytes" @type.builtin)
+
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["," ";" ":" "::" "."] @punctuation.delimiter

@@ -1,0 +1,27 @@
+module main
+
+// binaries: segments of `value: spec`
+
+fn header(src: u32, body: [u8]) -> [u8] {
+    ⟪4: 4, ihl: 4, 0, total: 16, src: u32, body: bytes⟫
+}
+
+fn chunk(d: [u8]) -> i64 {
+    match d {
+        <<len: u16, "IHDR", w: u32, rest: bytes>> => w + len,
+        <<n: i12, m: u32le, f: f64le>> => n << 2,
+        _ => 0
+    }
+}
+
+fn unpack(data: [u8]) -> i64 {
+    let ⟪a: i4, b: u4, c: u16le, f: f32, rest: bytes⟫ = data else { return 0 }
+    let frame = ⟪len: u32, data: bytes(len), crc: u32⟫
+    let words = \(1: 8, 2: 8\)
+    let shifted = a << 2 >> 1
+    a + b + c
+}
+
+fn main() {
+    print(unpack(header(1, [1 2 3])))
+}

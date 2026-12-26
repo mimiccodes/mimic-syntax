@@ -17,6 +17,9 @@
           "include": "#comment"
         },
         {
+          "include": "#binary"
+        },
+        {
           "include": "#test"
         },
         {
@@ -454,12 +457,12 @@
     "operator": {
       "patterns": [
         {
-          "name": "keyword.operator.comparison.mimic",
-          "match": "==|!=|<=|>=|<|>"
-        },
-        {
           "name": "keyword.operator.bitwise.mimic",
           "match": ">>>|<<|>>|&|\\^|~"
+        },
+        {
+          "name": "keyword.operator.comparison.mimic",
+          "match": "==|!=|<=|>=|<|>"
         },
         {
           "name": "keyword.operator.arithmetic.mimic",
@@ -506,6 +509,91 @@
     "identifier": {
       "name": "variable.other.mimic",
       "match": "\\b[a-z_][A-Za-z0-9_]*\\b"
+    },
+    "binary": {
+      "patterns": [
+        {
+          "name": "meta.binary.mimic",
+          "begin": "(⟪)",
+          "end": "⟫",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.binary.begin.mimic"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.binary.end.mimic"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#binary-spec"
+            },
+            {
+              "include": "#statement"
+            }
+          ]
+        },
+        {
+          "name": "meta.binary.mimic",
+          "begin": "(\\\\\\()",
+          "end": "\\\\\\)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.binary.begin.mimic"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.binary.end.mimic"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#binary-spec"
+            },
+            {
+              "include": "#statement"
+            }
+          ]
+        },
+        {
+          "name": "meta.binary.mimic",
+          "begin": "(?:^|(?<=[=(,\\[{;:+\\-*/%&|^~!<>×÷←→⇒∧∨¬≠≤≥▷])|(?<=\\b(?:return|if|else|in|and|or|not|div|match|let|mut|while|for|with|arms|unsafe|break)))\\s*(<<)(?!\\s*\\))",
+          "end": ">>",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.binary.begin.mimic"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.binary.end.mimic"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#binary-spec"
+            },
+            {
+              "include": "#statement"
+            }
+          ]
+        }
+      ]
+    },
+    "binary-spec": {
+      "patterns": [
+        {
+          "match": "(?<=:)(\\s*)(?:\\b([ui][1-9][0-9]*(?:le)?|f(?:32|64)(?:le)?|bytes)\\b)",
+          "captures": {
+            "2": {
+              "name": "support.type.primitive.mimic"
+            }
+          }
+        }
+      ]
     }
   }
 }
