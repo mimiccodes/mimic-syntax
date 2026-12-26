@@ -503,6 +503,10 @@
         {
           "name": "punctuation.brackets.mimic",
           "match": "[()\\[\\]{}]"
+        },
+        {
+          "name": "punctuation.definition.binary.mimic",
+          "match": "[⟪⟫]|\\\\[()]"
         }
       ]
     },

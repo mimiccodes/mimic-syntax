@@ -1446,6 +1446,10 @@
         {
           "type": "number",
           "named": true
+        },
+        {
+          "type": "type_identifier",
+          "named": true
         }
       ]
     }
