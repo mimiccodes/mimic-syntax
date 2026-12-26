@@ -381,15 +381,21 @@ module.exports = grammar({
     // `a`: a character's code, a number (`\n`, `\``, `\x1b`, `\u{e9}`)
     character: (_) => token(seq('`', choice(/[^`\\\n]/, /\\[ntr0\\`'"]/, /\\x[0-9a-fA-F]{2}/, /\\u\{[0-9a-fA-F]+\}/), '`')),
 
-    number: (_) => token(seq(
-      optional('¯'),
-      choice(
-        // a complex number: `3j4`, `¯2j0.5`, `0j¯1`
-        /\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?j¯?\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?/,
-        /0x[0-9A-Fa-f_]+/,
-        /0b[01_]+/,
-        /0o[0-7_]+/,
-        /\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?/,
+    number: (_) => token(choice(
+      // a color: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`, a [u8 × 4] (0.4.7)
+      /#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})/,
+      seq(
+        optional('¯'),
+        choice(
+          // a complex number: `3j4`, `¯2j0.5`, `0j¯1`
+          /\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?j¯?\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?/,
+          // an angle: `90deg`, a float in radians (0.4.7)
+          /\d[\d_]*(\.\d[\d_]*)?deg/,
+          /0x[0-9A-Fa-f_]+/,
+          /0b[01_]+/,
+          /0o[0-7_]+/,
+          /\d[\d_]*(\.\d[\d_]*)?([eE][-+]?\d+)?/,
+        ),
       ),
     )),
 

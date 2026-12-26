@@ -4452,42 +4452,55 @@
     "number": {
       "type": "TOKEN",
       "content": {
-        "type": "SEQ",
+        "type": "CHOICE",
         "members": [
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "¯"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
+            "type": "PATTERN",
+            "value": "#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3,4})"
           },
           {
-            "type": "CHOICE",
+            "type": "SEQ",
             "members": [
               {
-                "type": "PATTERN",
-                "value": "\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?j¯?\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "¯"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
               },
               {
-                "type": "PATTERN",
-                "value": "0x[0-9A-Fa-f_]+"
-              },
-              {
-                "type": "PATTERN",
-                "value": "0b[01_]+"
-              },
-              {
-                "type": "PATTERN",
-                "value": "0o[0-7_]+"
-              },
-              {
-                "type": "PATTERN",
-                "value": "\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?j¯?\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "\\d[\\d_]*(\\.\\d[\\d_]*)?deg"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "0x[0-9A-Fa-f_]+"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "0b[01_]+"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "0o[0-7_]+"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "\\d[\\d_]*(\\.\\d[\\d_]*)?([eE][-+]?\\d+)?"
+                  }
+                ]
               }
             ]
           }
