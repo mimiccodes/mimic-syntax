@@ -109,7 +109,7 @@ module.exports = grammar({
       optional($.visibility),
       choice('const', '≝'),
       field('name', $.identifier),
-      optional(seq(':', field('type', $._type))),
+      optional(seq(':', field('type', choice($._type, alias($.identifier, $.builtin_type))))),
       choice('=', '←'),
       field('value', $.expression),
     )),
@@ -129,7 +129,7 @@ module.exports = grammar({
 
     parameter: ($) => seq(
       field('name', $.identifier),
-      optional(seq(':', field('type', $._type))),
+      optional(seq(':', field('type', choice($._type, alias($.identifier, $.builtin_type))))),
       optional(seq('=', field('default', $.expression))),
     ),
 
@@ -146,7 +146,8 @@ module.exports = grammar({
 
     record_type: ($) => seq('{', commaSep($.field_declaration), '}'),
 
-    field_declaration: ($) => seq(field('name', $.identifier), ':', field('type', $._type)),
+    // (`version: u4`: a whole number of any width, read as a name)
+    field_declaration: ($) => seq(field('name', $.identifier), ':', field('type', choice($._type, alias($.identifier, $.builtin_type)))),
 
     union_type: ($) => prec.right(seq(optional('|'), $.variant, repeat(seq('|', $.variant)))),
 
@@ -215,6 +216,7 @@ module.exports = grammar({
       $.function_type,
     ),
 
+    // (and whole numbers of any width: `u4`, `i12`)
     builtin_type: (_) => choice(...BUILTIN_TYPES),
 
     generic_type: ($) => seq(choice($.type_identifier, $.builtin_type, $.scoped_type), '[', commaSep(choice($._type, alias($.identifier, $.type_identifier))), ']'),
@@ -240,7 +242,7 @@ module.exports = grammar({
       'let',
       optional(choice('mut', '⇄')),
       field('pattern', choice($.identifier, seq('(', commaSep($.identifier), ')'), $.binary_pattern)),
-      optional(seq(':', field('type', $._type))),
+      optional(seq(':', field('type', choice($._type, alias($.identifier, $.builtin_type))))),
       '=',
       field('value', $.expression),
     )),
@@ -323,7 +325,8 @@ module.exports = grammar({
     ),
 
     // a width in bits, `u16`, `i12`, `u32le`, `f64`, `bytes(n)`, `bytes`
-    segment_spec: ($) => choice($.number, $.bit_type, $.bytes_spec),
+    // (a record of the file as a segment: `h: Ipv4`)
+    segment_spec: ($) => choice($.number, $.bit_type, $.bytes_spec, $.type_identifier),
 
     bit_type: (_) => token(/[ui][1-9][0-9]*(le)?|f(32|64)(le)?/),
 
