@@ -27,7 +27,7 @@ fn view(s: State) -> ui::Node[Msg] {
         ]),
         ui::column(gap: 6, s.todos ¨ item),
         ui::row([
-            ui::text("{left} left", color: "#888"),
+            ui::text("{left} left", color: #888),
             ui::spacer(),
             ui::button("Clear done", on_click: ClearDone),
         ]),
