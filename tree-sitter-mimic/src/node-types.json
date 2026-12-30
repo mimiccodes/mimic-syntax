@@ -829,6 +829,11 @@
     }
   },
   {
+    "type": "identifier",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "index",
     "named": true,
     "fields": {},
@@ -2132,10 +2137,6 @@
   {
     "type": "i8",
     "named": false
-  },
-  {
-    "type": "identifier",
-    "named": true
   },
   {
     "type": "if",
