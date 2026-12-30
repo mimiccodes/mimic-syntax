@@ -279,6 +279,9 @@ module.exports = grammar({
       $.empty_list,
       $.character,
       $.identifier,
+      // a variable named as a type of C (`ptr`, `cstr`) or a number type:
+      // `tape[ptr]`, `x + ptr`
+      alias($.builtin_type, $.identifier),
       $.type_identifier,
       $.path,
       $.call,

@@ -358,3 +358,90 @@ test "count" {
                 (number)))
             (operator)
             (number)))))))
+
+================================================================================
+Indexed writes in one-line blocks, at names that are also types
+================================================================================
+
+fn step(code: [i64]) -> i64 {
+    match code[pc] {
+        43 => { tape[ptr] = (tape[ptr] + 1) % 256; pc += 1 },
+        62 => { ptr += 1; stack[sp - 1] = stack[sp] },
+        _ => { cells[str] -= 1 },
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameters
+      (parameter
+        name: (identifier)
+        type: (array_type
+          (builtin_type))))
+    return_type: (builtin_type)
+    body: (block
+      (expression
+        (control)
+        (index
+          (identifier)
+          (expression
+            (identifier)))
+        (block
+          (expression
+            (number)
+            (block
+              (expression
+                (index
+                  (identifier)
+                  (expression
+                    (identifier)))
+                (operator)
+                (parenthesized
+                  (expression
+                    (index
+                      (identifier)
+                      (expression
+                        (identifier)))
+                    (operator)
+                    (number)))
+                (operator)
+                (number))
+              (expression
+                (identifier)
+                (operator)
+                (operator)
+                (number))))
+          (expression
+            (number)
+            (block
+              (expression
+                (identifier)
+                (operator)
+                (operator)
+                (number))
+              (expression
+                (index
+                  (identifier)
+                  (expression
+                    (identifier)
+                    (operator)
+                    (number)))
+                (operator)
+                (index
+                  (identifier)
+                  (expression
+                    (identifier))))))
+          (expression
+            (identifier)
+            (block
+              (expression
+                (index
+                  (identifier)
+                  (expression
+                    (identifier)))
+                (operator)
+                (operator)
+                (number)))))))))
